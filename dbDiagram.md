@@ -19,3 +19,4 @@ erDiagram
 
 ## Source
 I used this documentation for the [diagram](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
+I also used [this](https://markdownlivepreview.com/) for a live previer of how it would look
