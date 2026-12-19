@@ -7,5 +7,6 @@ public class Product : BaseEntity
     public decimal PricePerKg { get; set; }
     public int? SupplierId { get; set; } // null when supplier is deleted
     public Supplier? Supplier { get; set; }
-    public Inventory? Inventory { get; set; }
+    public List<Inventory> Inventories { get; set; } = [];
+    public List<RecipeIngredient> RecipeIngredients { get; set; } = [];
 }

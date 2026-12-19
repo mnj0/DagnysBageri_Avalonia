@@ -2,45 +2,45 @@
 
 ```mermaid
 ---
-title: Mormor Dagnys Database
+title: Mormor Dagnys Bageri
 ---
 erDiagram
-    ADDRESSTYPE ||--o{ SUPPLIERADDRESSES : "classifies"
+    ADDRESSTYPES ||--o{ SUPPLIERADDRESSES : "classifies"
     ADDRESSES ||--o{ SUPPLIERADDRESSES : "used in"
     SUPPLIERS ||--o{ SUPPLIERADDRESSES : "has"
     SUPPLIERS |o--o{ PRODUCTS : "supplies"
-    PRODUCTS ||--o| INVENTORY : "stocked as"
-    INVENTORY ||--o{ RECIPEINGREDIENTS : "used in"
+    PRODUCTS ||--o{ INVENTORY : "stocked as"
+    PRODUCTS ||--o{ RECIPEINGREDIENTS : "used in"
     RECIPES ||--o{ RECIPEINGREDIENTS : "contains"
 
-    ADDRESSTYPE {
-        int id PK
-        varchar(40) addressType UK
-    }
-
-    ADDRESSES {
-        int id PK
-        varchar(60) addressLine
-        char(5) postCode
-        varchar(60) city
-    }
-
-    SUPPLIERADDRESSES {
-        int address_id PK, FK
-        int supplier_id PK, FK
-        int address_type_id PK, FK
-    }
-
     SUPPLIERS {
-        int id PK
+        serial id PK
         varchar(80) supplierName
         varchar(60) contactPerson
         varchar(15) phone
         varchar(128) email
     }
 
+    ADDRESSES {
+        serial id PK
+        varchar(60) addressLine
+        char(5) postCode
+        varchar(60) city
+    }
+
+    ADDRESSTYPES {
+        serial id PK
+        varchar(40) addresstype UK
+    }
+
+    SUPPLIERADDRESSES {
+        int address_id PK, FK "ON DELETE CASCADE"
+        int supplier_id PK, FK "ON DELETE CASCADE"
+        int addresstype_id PK, FK "ON DELETE RESTRICT"
+    }
+
     PRODUCTS {
-        int id PK
+        serial id PK
         varchar(15) itemNumber UK
         varchar(80) itemName
         decimal pricePerKg
@@ -48,26 +48,27 @@ erDiagram
     }
 
     INVENTORY {
-        int id PK
-        int product_id FK
+        serial id PK
+        int product_id FK "ON DELETE CASCADE"
         int quantity
     }
 
     RECIPES {
-        int id PK
+        serial id PK
         varchar(30) recipeName
     }
 
     RECIPEINGREDIENTS {
-        int recipe_id PK, FK
-        int inventory_id PK, FK
+        int recipe_id PK, FK "ON DELETE CASCADE"
+        int product_id PK, FK "ON DELETE RESTRICT"
     }
 ```
 
 ## Notes
-* Deleting a supplier sets `products.supplier_id` to `NULL` .
-* `supplieraddresses` is a join table with a composite primary key.
-* `recipeingredients` links recipes to inventory (many-to-many).
+* Based on the SQL scripts (`addtables.sql` + `altertables.sql`), with two changes to match `whatIneedtodo.md`:
+  * `products.supplier_id` is nullable with `ON DELETE SET NULL`.
+  * `recipeingredients` has a composite primary key `(recipe_id, product_id)`.
+* PNG says `recipeingredients.inventory_id`; the SQL uses `product_id`.
 
 ## Source
 [Mermaid ER diagram documentation](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
