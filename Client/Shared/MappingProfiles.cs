@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Client.DTOs;
 using Core.Entities;
 using Riok.Mapperly.Abstractions;
