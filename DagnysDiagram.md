@@ -68,7 +68,6 @@ erDiagram
 * Based on the SQL scripts (`addtables.sql` + `altertables.sql`), with two changes to match `whatIneedtodo.md`:
   * `products.supplier_id` is nullable with `ON DELETE SET NULL`.
   * `recipeingredients` has a composite primary key `(recipe_id, product_id)`.
-* PNG says `recipeingredients.inventory_id`; the SQL uses `product_id`.
 
 ## Source
 [Mermaid ER diagram documentation](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
