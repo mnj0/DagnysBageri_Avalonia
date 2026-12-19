@@ -20,8 +20,6 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
         {
             PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
-            PageViewsEnum.Products => c.GetRequiredService<ProductsViewModel>(),
-            PageViewsEnum.Customers => c.GetRequiredService<CustomersViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }
