@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             xmlns:ent="using:Core.Entities"
+             x:Class="Client.Views.ProductsView"
+             x:DataType="vm:ProductsViewModel">
+  <StackPanel Spacing="10">
+    <TextBlock Text="Våra produkter" FontSize="28" Foreground="White" />
+
+    <TextBox Text="{Binding SearchValue}" PlaceholderText="Sök efter produktnamn"
+             HorizontalAlignment="Left" Width="600" Padding="10" FontSize="20">
+      <TextBox.KeyBindings>
+        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
+      </TextBox.KeyBindings>
+    </TextBox>
+
+    <Button Content="Lägg till produkt" Command="{Binding AddCommand}" Background="#4A6CF7" Foreground="White" />
+    <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6B6B" />
+
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 20 0 5">
+      <Grid ColumnDefinitions="100,150,*,200,75,75">
+        <Label Grid.Column="0" Content="Artikelnr" />
+        <Label Grid.Column="1" Content="Leverantör" />
+        <Label Grid.Column="2" Content="Produktnamn" />
+        <Label Grid.Column="3" Content="Pris/kg" HorizontalAlignment="Right" />
+      </Grid>
+    </Border>
+
+    <ScrollViewer Height="400">
+      <ItemsControl ItemsSource="{Binding Products}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="dto:ProductListDto">
+            <Grid ColumnDefinitions="100,150,*,200,75,75" Margin="0 2">
+              <Label Grid.Column="0" Content="{Binding ItemNumber}" />
+              <Label Grid.Column="1" Content="{Binding SupplierName}" />
+              <Label Grid.Column="2" Content="{Binding ItemName}" />
+              <Label Grid.Column="3" Content="{Binding PricePerKg}" HorizontalAlignment="Right" />
+              <Button Grid.Column="4" Content="Ändra" HorizontalAlignment="Center"
+                      Command="{Binding $parent[UserControl].((vm:ProductsViewModel)DataContext).EditCommand}"
+                      CommandParameter="{Binding Id}" />
+              <Button Grid.Column="5" Content="Ta bort" HorizontalAlignment="Center"
+                      Command="{Binding $parent[UserControl].((vm:ProductsViewModel)DataContext).DeleteCommand}"
+                      CommandParameter="{Binding Id}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowForm}" Placement="Center">
+      <Border Padding="30" Background="#2D2D44" BorderBrush="White" BorderThickness="2" CornerRadius="20">
+        <StackPanel Spacing="10" Width="350">
+          <TextBox Text="{Binding ItemNumber}" PlaceholderText="Artikelnr" MaxLength="15" />
+          <TextBox Text="{Binding ItemName}" PlaceholderText="Produktnamn" MaxLength="80" />
+          <NumericUpDown Value="{Binding Price}" PlaceholderText="Pris per kg" Minimum="0" />
+          <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}"
+                    DisplayMemberBinding="{Binding SupplierName, DataType={x:Type ent:Supplier}}"
+                    PlaceholderText="Leverantör" HorizontalAlignment="Stretch" />
+          <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6B6B" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Spara" Command="{Binding SaveCommand}" />
+            <Button Content="Avbryt" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+
+    <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
+      <Border Padding="30" Background="#8B1E1E" BorderBrush="White" BorderThickness="2" CornerRadius="30">
+        <StackPanel Spacing="20">
+          <TextBlock Text="Är du säker på att du vill ta bort produkten?" Foreground="White" FontSize="24" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <Button Content="Ja" Command="{Binding ConfirmCommand}" />
+            <Button Content="Nej" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </StackPanel>
+</UserControl>

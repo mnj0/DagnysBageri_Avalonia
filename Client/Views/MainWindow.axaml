@@ -14,5 +14,29 @@
         <vm:MainWindowViewModel></vm:MainWindowViewModel>
     </Design.DataContext>
 
-    
+    <Panel>
+        <Grid RowDefinitions="*,Auto" Background="#1E1E2E">
+
+            
+            <UserControl Grid.Row="0" Padding="20" Content="{Binding CurrentView}" />
+
+            <Border Grid.Row="1" Padding="10" Background="#2D2D44">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                    <Button Content="Hem" Command="{Binding GoToHomeCommand}"
+                            Background="#4A6CF7" Foreground="White" Padding="20 10" />
+                    <Button Content="Produkter" Command="{Binding GoToProductsCommand}"
+                            Background="#4A6CF7" Foreground="White" Padding="20 10" />
+                            <!-- 
+                    <Button Content="Leverantörer" Command="{Binding GoToSuppliersCommand}"
+                            Background="#4A6CF7" Foreground="White" Padding="20 10" />
+
+                            -->
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Panel Background="#80000000" IsVisible="{Binding IsBusy}">
+            <li:LoadingIndicator IsActive="{Binding IsBusy}" Width="300" Mode="Ring" SpeedRatio="1.2" />
+        </Panel>
+    </Panel>
 </Window>
