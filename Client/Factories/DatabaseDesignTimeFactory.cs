@@ -1,4 +1,5 @@
-using System.Reflection;
+using System;
+using System.IO;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
@@ -12,7 +13,7 @@ public class DatabaseDesignTimeFactory : IDesignTimeDbContextFactory<DagnysDbCon
     public DagnysDbContext CreateDbContext(string[] args)
     {
         var host = Host.CreateApplicationBuilder();
-        host.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
+        host.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
 
         var connectionString = host.Configuration.GetConnectionString("pgsql");
 

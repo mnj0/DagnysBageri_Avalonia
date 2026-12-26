@@ -1,5 +1,5 @@
 using System;
-using System.Reflection;
+using System.IO;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -30,7 +30,7 @@ public partial class App : Application
         collection.AddLogging();
 
         var builder = Host.CreateApplicationBuilder();
-        builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
+        builder.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
         var connectionString = builder.Configuration.GetConnectionString("pgsql");
 
         collection.AddDbContext<DagnysDbContext>(options =>
