@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             x:Class="Client.Views.SuppliersView"
+             x:DataType="vm:SuppliersViewModel">
+  <StackPanel Spacing="10">
+    <TextBlock Text="Våra leverantörer" FontSize="28" Foreground="White" />
+
+    <Button Content="Lägg till leverantör" Command="{Binding AddCommand}" Background="#4A6CF7" Foreground="White" />
+    <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6B6B" />
+
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 20 0 5">
+      <Grid ColumnDefinitions="*,*,150,*,*,80,150,75">
+        <Label Grid.Column="0" Content="Leverantör" />
+        <Label Grid.Column="1" Content="Kontaktperson" />
+        <Label Grid.Column="2" Content="Telefon" />
+        <Label Grid.Column="3" Content="E-post" />
+        <Label Grid.Column="4" Content="Adress" />
+        <Label Grid.Column="5" Content="Postnr" />
+        <Label Grid.Column="6" Content="Ort" />
+      </Grid>
+    </Border>
+
+    <ScrollViewer Height="400">
+      <ItemsControl ItemsSource="{Binding Suppliers}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="dto:SupplierListDto">
+            <Grid ColumnDefinitions="*,*,150,*,*,80,150,75" Margin="0 2">
+              <Label Grid.Column="0" Content="{Binding SupplierName}" />
+              <Label Grid.Column="1" Content="{Binding ContactPerson}" />
+              <Label Grid.Column="2" Content="{Binding Phone}" />
+              <Label Grid.Column="3" Content="{Binding Email}" />
+              <Label Grid.Column="4" Content="{Binding Address}" />
+              <Label Grid.Column="5" Content="{Binding PostCode}" />
+              <Label Grid.Column="6" Content="{Binding City}" />
+              <Button Grid.Column="7" Content="Ta bort" HorizontalAlignment="Center"
+                      Command="{Binding $parent[UserControl].((vm:SuppliersViewModel)DataContext).DeleteCommand}"
+                      CommandParameter="{Binding Id}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowForm}" Placement="Center">
+      <Border Padding="30" Background="#2D2D44" BorderBrush="White" BorderThickness="2" CornerRadius="20">
+        <StackPanel Spacing="10" Width="350">
+          <TextBox Text="{Binding SupplierName}" PlaceholderText="Leverantör" MaxLength="80" />
+          <TextBox Text="{Binding ContactPerson}" PlaceholderText="Kontaktperson" MaxLength="60" />
+          <TextBox Text="{Binding Phone}" PlaceholderText="Telefon" MaxLength="15" />
+          <TextBox Text="{Binding Email}" PlaceholderText="E-post" MaxLength="128" />
+          <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6B6B" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Spara" Command="{Binding SaveCommand}" />
+            <Button Content="Avbryt" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+
+    <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
+      <Border Padding="30" Background="#8B1E1E" BorderBrush="White" BorderThickness="2" CornerRadius="30">
+        <StackPanel Spacing="20">
+          <TextBlock Text="Är du säker på att du vill ta bort leverantören?" Foreground="White" FontSize="24" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <Button Content="Ja" Command="{Binding ConfirmCommand}" />
+            <Button Content="Nej" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </StackPanel>
+</UserControl>

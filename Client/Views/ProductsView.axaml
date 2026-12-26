@@ -2,7 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Client.ViewModels"
              xmlns:dto="using:Client.DTOs"
-             xmlns:ent="using:Core.Entities"
              x:Class="Client.Views.ProductsView"
              x:DataType="vm:ProductsViewModel">
   <StackPanel Spacing="10">
@@ -55,7 +54,7 @@
           <TextBox Text="{Binding ItemName}" PlaceholderText="Produktnamn" MaxLength="80" />
           <NumericUpDown Value="{Binding Price}" PlaceholderText="Pris per kg" Minimum="0" />
           <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}"
-                    DisplayMemberBinding="{Binding SupplierName, DataType={x:Type ent:Supplier}}"
+                    DisplayMemberBinding="{Binding SupplierName, DataType={x:Type dto:SupplierListDto}}"
                     PlaceholderText="Leverantör" HorizontalAlignment="Stretch" />
           <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF6B6B" TextWrapping="Wrap" />
           <StackPanel Orientation="Horizontal" Spacing="10">

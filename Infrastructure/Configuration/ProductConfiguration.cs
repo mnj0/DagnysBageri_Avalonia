@@ -14,9 +14,9 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.ItemNumber).HasColumnName("itemnumber").HasMaxLength(15).IsUnicode(false).IsRequired();
         builder.HasIndex(p => p.ItemNumber).IsUnique();
         builder.Property(p => p.ItemName).HasColumnName("itemname").HasMaxLength(80).IsUnicode(false).IsRequired();
-        builder.Property(p => p.PricePerKg).HasColumnName("pricepergkg").HasPrecision(18, 2).IsRequired();
+        builder.Property(p => p.PricePerKg).HasColumnName("priceperkg").HasPrecision(18, 2).IsRequired();
         builder.Property(p => p.SupplierId).HasColumnName("supplier_id");
 
-        builder.ToTable(t => t.HasCheckConstraint("CK_Product_PricePerKg_NonNegative", "pricepergkg >= 0"));
+        builder.ToTable(t => t.HasCheckConstraint("CK_Product_PricePerKg_NonNegative", "priceperkg >= 0"));
     }
 }

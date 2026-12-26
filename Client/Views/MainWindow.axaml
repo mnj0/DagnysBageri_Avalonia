@@ -26,11 +26,8 @@
                             Background="#4A6CF7" Foreground="White" Padding="20 10" />
                     <Button Content="Produkter" Command="{Binding GoToProductsCommand}"
                             Background="#4A6CF7" Foreground="White" Padding="20 10" />
-                            <!-- 
                     <Button Content="Leverantörer" Command="{Binding GoToSuppliersCommand}"
                             Background="#4A6CF7" Foreground="White" Padding="20 10" />
-
-                            -->
                 </StackPanel>
             </Border>
         </Grid>

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
 using Client.Extensions;
+using Client.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
@@ -15,12 +16,11 @@ namespace Client.ViewModels;
 public partial class ProductsViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Product> _products;
-    private readonly IGenericRepository<Supplier> _suppliers;
     private int _id; // 0 = new product
 
     [ObservableProperty] public partial string SearchValue { get; set; } = "";
     [ObservableProperty] public partial ObservableCollection<ProductListDto> Products { get; set; } = [];
-    [ObservableProperty] public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
+    [ObservableProperty] public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
 
     [ObservableProperty] public partial bool ShowForm { get; set; }
     [ObservableProperty] public partial bool ShowDialog { get; set; }
@@ -29,15 +29,15 @@ public partial class ProductsViewModel : ViewModelBase
     [ObservableProperty] public partial string ItemNumber { get; set; } = "";
     [ObservableProperty] public partial string ItemName { get; set; } = "";
     [ObservableProperty] public partial decimal? Price { get; set; }
-    [ObservableProperty] public partial Supplier? SelectedSupplier { get; set; }
+    [ObservableProperty] public partial SupplierListDto? SelectedSupplier { get; set; }
 
-    public ProductsViewModel(IGenericRepository<Product> products, IGenericRepository<Supplier> suppliers)
+    public ProductsViewModel(IGenericRepository<Product> products, IGenericRepository<Supplier> suppliers, MappingProfiles mapper)
     {
         _products = products;
-        _suppliers = suppliers;
         _ = Run(async () =>
         {
-            Suppliers = new(await _suppliers.ListAllAsync());
+            var entities = await suppliers.ListAsync(new SupplierSpecification());
+            Suppliers = new(entities.Select(mapper.MapTo));
             await Load();
         });
     }
